@@ -2,10 +2,7 @@
 <html lang="pt-BR" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#090b10" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DrumAcademy Pro — Plataforma Interativa de Bateria Rock (Acesso Livre)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,32 +31,21 @@
     };
   </script>
   <style>
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-    html, body {
+    * { box-sizing: border-box; }
+    body {
       background-color: #090b10;
       color: #f1f5f9;
       font-family: 'Inter', sans-serif;
       overflow-x: hidden;
-      overscroll-behavior-y: none;
     }
-    button, select, input[type="range"] {
-      touch-action: manipulation;
-    }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #0f131c; }
     ::-webkit-scrollbar-thumb { background: #2a354d; border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: #3b82f6; }
 
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
     .drum-pad-glow {
       transition: transform 0.06s ease-out, filter 0.06s ease-out, stroke-width 0.06s ease-out;
       cursor: pointer;
-      touch-action: none;
     }
     .drum-pad-active {
       transform: scale(1.07);
@@ -68,72 +54,37 @@
     .glass-panel {
       background: rgba(21, 27, 40, 0.85);
       backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
     .step-cell {
       transition: all 0.08s ease;
     }
     .step-cell.active-playhead {
-      background: rgba(59, 130, 246, 0.25);
+      background: rgba(59, 130, 246, 0.22);
       box-shadow: inset 0 0 0 2px #3b82f6;
-    }
-    /* Grade real de 17 colunas (Rótulo da Peça + 16 semicolcheias) */
-    .notation-grid-row {
-      display: grid;
-      grid-template-columns: 82px repeat(16, minmax(28px, 1fr));
-      gap: 4px;
-      align-items: center;
-    }
-    @media (min-width: 640px) {
-      .notation-grid-row {
-        grid-template-columns: 102px repeat(16, minmax(30px, 1fr));
-      }
-    }
-    /* Slider confortável para dedos em celular e tablet */
-    input[type="range"]::-webkit-slider-thumb {
-      width: 20px;
-      height: 20px;
-      cursor: pointer;
-    }
-    .pb-safe {
-      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-studio-950 text-slate-100 select-none">
 
-  <!-- ==================== TOPBAR PRINCIPAL (RESPONSIVA: CELULAR, TABLET E DESKTOP) ==================== -->
-  <header class="sticky top-0 z-30 bg-studio-900/95 backdrop-blur border-b border-slate-800 px-3 sm:px-4 py-2.5">
-    <div class="max-w-[1600px] mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
-      <!-- Linha 1 Mobile: Logo + Status compacto + Zerar -->
-      <div class="flex items-center justify-between gap-2 md:gap-4">
-        <div class="flex items-center gap-2.5 cursor-pointer min-w-0" onclick="switchMainView('catalog')">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-amber-500 flex items-center justify-center text-slate-950 font-black text-lg shadow shrink-0">
+  <!-- ==================== TOPBAR PRINCIPAL (ACESSO 100% ABERTO) ==================== -->
+  <header class="sticky top-0 z-30 bg-studio-900/95 backdrop-blur border-b border-slate-800 px-4 py-2.5">
+    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- Logo & Navegação -->
+      <div class="flex items-center gap-4">
+        <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchMainView('catalog')">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-amber-500 flex items-center justify-center text-slate-950 font-black text-lg shadow">
             🥁
           </div>
-          <div class="min-w-0">
-            <div class="font-extrabold text-sm sm:text-base tracking-tight leading-none truncate">
+          <div>
+            <div class="font-extrabold text-base tracking-tight leading-none">
               DrumAcademy <span class="text-amber-400">Pro</span>
             </div>
-            <div class="text-[10px] sm:text-[11px] text-slate-400 truncate mt-0.5">Acesso Livre • 10 Módulos • 100 Músicas</div>
+            <div class="text-[11px] text-slate-400">Acesso Livre • 10 Módulos • 100 Clássicos do Rock</div>
           </div>
         </div>
 
-        <!-- Progresso compacto visível no Celular -->
-        <div class="flex items-center gap-1.5 md:hidden shrink-0">
-          <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-studio-950 border border-slate-800 text-[11px]">
-            <span class="text-amber-400 font-bold">⭐ <span id="header-mobile-stars">0</span></span>
-            <span class="text-slate-600">|</span>
-            <span id="header-mobile-completed" class="text-blue-400 font-mono font-bold">0/100</span>
-          </div>
-          <button onclick="resetLocalProgress()" class="p-2 rounded-xl bg-slate-800 hover:bg-rose-600/80 text-xs text-slate-200 transition" title="Zerar Progresso" aria-label="Zerar Progresso">
-            🔄
-          </button>
-        </div>
-
-        <!-- Navegação em Tablet/Desktop -->
-        <nav class="hidden md:flex items-center gap-1 bg-studio-950 p-1 rounded-xl border border-slate-800">
+        <nav class="flex items-center gap-1 bg-studio-950 p-1 rounded-xl border border-slate-800">
           <button id="nav-btn-catalog" onclick="switchMainView('catalog')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white transition">
             📚 Catálogo (100 Músicas)
           </button>
@@ -143,23 +94,13 @@
         </nav>
       </div>
 
-      <!-- Linha 2 Mobile: Navegação full-width fácil de tocar com o polegar -->
-      <nav class="grid grid-cols-2 gap-1.5 md:hidden bg-studio-950 p-1 rounded-xl border border-slate-800">
-        <button id="nav-btn-catalog-mobile" onclick="switchMainView('catalog')" class="py-2 rounded-lg text-xs font-bold bg-blue-600 text-white transition">
-          📚 Catálogo (100)
-        </button>
-        <button id="nav-btn-practice-mobile" onclick="switchMainView('practice')" class="py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">
-          🎯 Estúdio de Treino
-        </button>
-      </nav>
-
-      <!-- Progresso Local Completo (Tablet e Desktop) -->
-      <div class="hidden md:flex items-center gap-2.5">
-        <div class="flex items-center gap-3 px-3 py-1.5 rounded-xl bg-studio-950 border border-slate-800 text-xs">
-          <div class="hidden xl:block">
-            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">🔓 10 Módulos Liberados</span>
+      <!-- Progresso Local do Usuário (Sem Login/Bloqueio) -->
+      <div class="flex items-center gap-3">
+        <div class="hidden sm:flex items-center gap-4 px-3.5 py-1.5 rounded-xl bg-studio-950 border border-slate-800 text-xs">
+          <div>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">🔓 Todos os 10 Módulos Liberados</span>
           </div>
-          <div class="hidden xl:block h-3 w-px bg-slate-700"></div>
+          <div class="h-3 w-px bg-slate-700"></div>
           <div class="flex items-center gap-1 text-amber-400 font-bold">
             <span>⭐</span>
             <span id="header-student-stars">0</span>
@@ -169,28 +110,28 @@
           <div class="text-blue-400 font-mono font-semibold" id="header-student-completed">0/100 concluídas</div>
         </div>
 
-        <button onclick="resetLocalProgress()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-600/80 text-xs font-semibold text-slate-200 transition whitespace-nowrap" title="Zerar estrelas e músicas concluídas">
-          🔄 Zerar
+        <button onclick="resetLocalProgress()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-600/80 text-xs font-semibold text-slate-200 transition" title="Zerar estrelas e músicas concluídas">
+          🔄 Zerar Progresso
         </button>
       </div>
     </div>
   </header>
 
   <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
-  <main class="flex-1 max-w-[1600px] w-full mx-auto px-3 py-3 sm:p-4">
+  <main class="flex-1 max-w-[1600px] w-full mx-auto p-4">
 
     <!-- ==================== VIEW 1: CATÁLOGO DE MÓDULOS E 100 MÚSICAS ==================== -->
-    <section id="view-catalog" class="space-y-4 sm:space-y-5">
+    <section id="view-catalog" class="space-y-5">
       
       <!-- Resumo Pedagógico e Estatísticas do Catálogo -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4">
-        <div class="lg:col-span-8 glass-panel rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-8 glass-panel rounded-2xl p-5 flex flex-col justify-between">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-blue-400" id="module-banner-tag">ARQUITETURA PEDAGÓGICA PROGRESSIVA • ACESSO ABERTO</span>
-              <span class="text-[11px] sm:text-xs text-slate-400 font-mono" id="catalog-count-summary">Exibindo 100 músicas</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-400" id="module-banner-tag">ARQUITETURA PEDAGÓGICA PROGRESSIVA • ACESSO ABERTO</span>
+              <span class="text-xs text-slate-400 font-mono" id="catalog-count-summary">Exibindo 100 músicas</span>
             </div>
-            <h2 class="text-lg sm:text-xl font-extrabold text-white mt-1 leading-snug" id="module-banner-title">
+            <h2 class="text-xl font-extrabold text-white mt-1" id="module-banner-title">
               Todos os 10 Módulos Liberados (Iniciante ao Intermediário)
             </h2>
             <p class="text-xs text-slate-300 mt-1 leading-relaxed" id="module-banner-desc">
@@ -198,56 +139,53 @@
             </p>
           </div>
 
-          <!-- Seletor Horizontal dos 10 Módulos (Swipe suave no celular, Wrap no tablet/desktop) -->
+          <!-- Seletor Horizontal dos 10 Módulos -->
           <div class="mt-4 pt-3 border-t border-slate-800/80">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Filtrar por Módulo (1 ao 10):</span>
-              <span class="text-[10px] text-slate-500 sm:hidden">← deslize →</span>
-            </div>
-            <div id="module-pills-container" class="flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0"></div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Filtrar por Módulo Pedagógico (1 ao 10):</div>
+            <div id="module-pills-container" class="flex flex-wrap gap-1.5"></div>
           </div>
         </div>
 
         <!-- Distribuição Obrigatória de Duração -->
-        <div class="lg:col-span-4 glass-panel rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Catálogo (100 Músicas)</h3>
+        <div class="lg:col-span-4 glass-panel rounded-2xl p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Distribuição do Catálogo (100 Músicas)</h3>
             <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[11px] font-mono">100% Liberado</span>
           </div>
           <div class="grid grid-cols-3 gap-2 my-3">
-            <button onclick="setDurationFilter('curta')" class="p-2 sm:p-2.5 rounded-xl bg-studio-950 border border-slate-800 hover:border-emerald-500/60 active:scale-95 text-left transition">
-              <div class="text-base sm:text-lg font-extrabold text-emerald-400 font-mono" id="stat-short-count">40</div>
+            <button onclick="setDurationFilter('curta')" class="p-2.5 rounded-xl bg-studio-950 border border-slate-800 hover:border-emerald-500/60 text-left transition">
+              <div class="text-lg font-extrabold text-emerald-400 font-mono" id="stat-short-count">40</div>
               <div class="text-[11px] font-semibold text-white">Curtas</div>
-              <div class="text-[9px] sm:text-[10px] text-slate-400">1m30–2m45</div>
+              <div class="text-[10px] text-slate-400">1m30s – 2m45s</div>
             </button>
-            <button onclick="setDurationFilter('media')" class="p-2 sm:p-2.5 rounded-xl bg-studio-950 border border-slate-800 hover:border-blue-500/60 active:scale-95 text-left transition">
-              <div class="text-base sm:text-lg font-extrabold text-blue-400 font-mono" id="stat-medium-count">40</div>
+            <button onclick="setDurationFilter('media')" class="p-2.5 rounded-xl bg-studio-950 border border-slate-800 hover:border-blue-500/60 text-left transition">
+              <div class="text-lg font-extrabold text-blue-400 font-mono" id="stat-medium-count">40</div>
               <div class="text-[11px] font-semibold text-white">Médias</div>
-              <div class="text-[9px] sm:text-[10px] text-slate-400">2m46–4m15</div>
+              <div class="text-[10px] text-slate-400">2m46s – 4m15s</div>
             </button>
-            <button onclick="setDurationFilter('longa')" class="p-2 sm:p-2.5 rounded-xl bg-studio-950 border border-slate-800 hover:border-amber-500/60 active:scale-95 text-left transition">
-              <div class="text-base sm:text-lg font-extrabold text-amber-400 font-mono" id="stat-long-count">20</div>
+            <button onclick="setDurationFilter('longa')" class="p-2.5 rounded-xl bg-studio-950 border border-slate-800 hover:border-amber-500/60 text-left transition">
+              <div class="text-lg font-extrabold text-amber-400 font-mono" id="stat-long-count">20</div>
               <div class="text-[11px] font-semibold text-white">Longas</div>
-              <div class="text-[9px] sm:text-[10px] text-slate-400">&gt; 4m16s</div>
+              <div class="text-[10px] text-slate-400">&gt; 4m16s</div>
             </button>
           </div>
           <div class="text-[11px] text-slate-400 flex items-center justify-between">
-            <span>Tempo praticado:</span>
+            <span>Tempo total praticado neste navegador:</span>
             <strong id="student-practice-time" class="text-amber-400 font-mono">0 min</strong>
           </div>
         </div>
       </div>
 
-      <!-- Barra de Filtros Rápidos (Com textos >= 16px no mobile para evitar zoom indesejado no iOS) -->
-      <div class="glass-panel rounded-2xl p-3.5 sm:p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-3 items-end">
-        <div class="sm:col-span-2 lg:col-span-1">
+      <!-- Barra de Filtros Rápidos -->
+      <div class="glass-panel rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-center">
+        <div>
           <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Buscar Música ou Banda</label>
-          <input id="filter-search" type="text" oninput="renderCatalog()" placeholder="Ex: Queen, Nirvana, AC/DC..."
-            class="w-full px-3 py-2.5 sm:py-2 rounded-xl bg-studio-950 border border-slate-800 text-base sm:text-xs focus:border-blue-500 focus:outline-none" />
+          <input id="filter-search" type="text" oninput="renderCatalog()" placeholder="Ex: Queen, Nirvana, Back in Black..."
+            class="w-full px-3 py-2 rounded-xl bg-studio-950 border border-slate-800 text-xs focus:border-blue-500 focus:outline-none" />
         </div>
         <div>
           <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Duração</label>
-          <select id="filter-duration" onchange="renderCatalog()" class="w-full px-3 py-2.5 sm:py-2 rounded-xl bg-studio-950 border border-slate-800 text-base sm:text-xs focus:border-blue-500 focus:outline-none">
+          <select id="filter-duration" onchange="renderCatalog()" class="w-full px-3 py-2 rounded-xl bg-studio-950 border border-slate-800 text-xs focus:border-blue-500 focus:outline-none">
             <option value="all">Todas as Durações (100)</option>
             <option value="curta">⚡ Curtas: 1m30s a 2m45s (40)</option>
             <option value="media">🎸 Médias: 2m46s a 4m15s (40)</option>
@@ -256,194 +194,186 @@
         </div>
         <div>
           <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Banda de Rock</label>
-          <select id="filter-band" onchange="renderCatalog()" class="w-full px-3 py-2.5 sm:py-2 rounded-xl bg-studio-950 border border-slate-800 text-base sm:text-xs focus:border-blue-500 focus:outline-none">
+          <select id="filter-band" onchange="renderCatalog()" class="w-full px-3 py-2 rounded-xl bg-studio-950 border border-slate-800 text-xs focus:border-blue-500 focus:outline-none">
             <option value="all">Todas as Bandas</option>
           </select>
         </div>
         <div>
           <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Status de Estudo</label>
-          <select id="filter-status" onchange="renderCatalog()" class="w-full px-3 py-2.5 sm:py-2 rounded-xl bg-studio-950 border border-slate-800 text-base sm:text-xs focus:border-blue-500 focus:outline-none">
+          <select id="filter-status" onchange="renderCatalog()" class="w-full px-3 py-2 rounded-xl bg-studio-950 border border-slate-800 text-xs focus:border-blue-500 focus:outline-none">
             <option value="all">Todas (Concluídas + Pendentes)</option>
             <option value="completed">✅ Concluídas</option>
-            <option value="pending">⏳ Pendentes</option>
+            <option value="pending">⏳ Pendentes de Conclusão</option>
           </select>
         </div>
-        <div>
-          <button onclick="resetCatalogFilters()" class="w-full py-2.5 sm:py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-[0.98] text-xs font-semibold text-slate-200 transition">
+        <div class="flex items-end h-full pt-4">
+          <button onclick="resetCatalogFilters()" class="w-full py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 transition">
             Limpar Filtros
           </button>
         </div>
       </div>
 
-      <!-- Grid de Cards das Músicas (1 col celular, 2 cols tablet, 3 cols desktop) -->
-      <div id="songs-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4"></div>
+      <!-- Grid de Cards das Músicas -->
+      <div id="songs-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- ==================== VIEW 2: PAINEL DE TREINO VISUAL LÚDICO (CELULAR, TABLET E DESKTOP) ==================== -->
-    <section id="view-practice" class="hidden space-y-3 sm:space-y-4 pb-20 sm:pb-4">
+    <!-- ==================== VIEW 2: PAINEL DE TREINO VISUAL LÚDICO ==================== -->
+    <section id="view-practice" class="hidden space-y-4">
       
       <!-- Cabeçalho da Música Atual + Controles Principais de Transporte -->
-      <div class="glass-panel rounded-2xl p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 sm:gap-4">
-        <div class="flex items-start sm:items-center gap-2.5 sm:gap-3">
-          <button onclick="switchMainView('catalog')" class="px-3 py-2 rounded-xl bg-studio-950 hover:bg-slate-800 active:scale-95 border border-slate-700 text-xs font-bold text-slate-300 transition shrink-0">
-            ← Voltar
+      <div class="glass-panel rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button onclick="switchMainView('catalog')" class="px-3 py-2 rounded-xl bg-studio-950 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300 transition">
+            ← Catálogo
           </button>
-          <div class="min-w-0">
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span id="practice-module-badge" class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-400 font-mono text-[10px] sm:text-[11px] font-bold">MÓDULO 1</span>
-              <span id="practice-duration-badge" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[10px] sm:text-[11px] font-bold">2:02 • CURTA</span>
-              <span id="practice-Meter-badge" class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-[10px] sm:text-[11px] font-bold">4/4</span>
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="practice-module-badge" class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-400 font-mono text-[11px] font-bold">MÓDULO 1</span>
+              <span id="practice-duration-badge" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[11px] font-bold">2:02 • CURTA</span>
+              <span id="practice-Meter-badge" class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-[11px] font-bold">4/4</span>
             </div>
-            <h2 id="practice-song-title" class="text-base sm:text-xl font-extrabold text-white mt-1 leading-tight">We Will Rock You — Queen</h2>
-            <p id="practice-song-focus" class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Foco Técnico: Pulso firme de Bumbo (1 e 3) e Caixa (2 e 4)</p>
+            <h2 id="practice-song-title" class="text-xl font-extrabold text-white mt-0.5">We Will Rock You — Queen</h2>
+            <p id="practice-song-focus" class="text-xs text-slate-400">Foco Técnico: Pulso firme de Bumbo (1 e 3) e Caixa (2 e 4)</p>
           </div>
         </div>
 
-        <!-- Botões Play / Pause / Stop / Concluir (Touch-friendly no celular e tablet) -->
-        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full lg:w-auto">
-          <button id="btn-play-toggle" onclick="togglePlay()" class="col-span-2 sm:col-span-1 px-5 py-3 sm:py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition">
+        <!-- Botões Play / Pause / Stop / Concluir -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-play-toggle" onclick="togglePlay()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm flex items-center gap-2 shadow-lg shadow-emerald-500/20 transition">
             <span id="btn-play-icon">▶</span> <span id="btn-play-label">INICIAR c/ COUNT-IN</span>
           </button>
-          <button onclick="stopPlayback(true)" class="px-3.5 py-2.5 rounded-xl bg-studio-950 hover:bg-slate-800 active:scale-95 border border-slate-700 text-xs font-bold text-slate-200 transition text-center">
-            ⏹ Reiniciar
+          <button onclick="stopPlayback(true)" class="px-3.5 py-2.5 rounded-xl bg-studio-950 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 transition">
+            ⏹ Reiniciar (Compasso 1)
           </button>
-          <button id="btn-mark-complete" onclick="markCurrentSongCompleted()" class="px-3.5 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 active:scale-95 border border-amber-500/40 text-amber-300 text-xs font-bold transition text-center">
-            ⭐ Concluir
+          <button id="btn-mark-complete" onclick="markCurrentSongCompleted()" class="px-4 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-bold transition">
+            ⭐ Concluir Música
           </button>
         </div>
       </div>
 
       <!-- Barra de Controles Pedagógicos: BPM, Nível 1-2-3, Loop A-B, Metrônomo e Mute Guia -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
         
         <!-- Controle de BPM -->
         <div class="lg:col-span-4 glass-panel rounded-2xl p-3.5 flex flex-col justify-between">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Andamento (BPM)</span>
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Controle de Andamento (BPM)</span>
             <div class="font-mono text-sm font-extrabold text-blue-400">
               <span id="bpm-current-display">110</span> BPM <span id="bpm-percent-display" class="text-xs text-slate-400">(100%)</span>
             </div>
           </div>
           <input id="bpm-slider" type="range" min="40" max="220" value="110" oninput="onBpmSliderChange(this.value)"
-            class="w-full accent-blue-500 my-2.5 h-2 cursor-pointer" />
+            class="w-full accent-blue-500 my-2 cursor-pointer" />
           <div class="grid grid-cols-5 gap-1">
-            <button onclick="setBpmPercentage(0.5)" class="py-2 sm:py-1.5 rounded-lg bg-studio-950 hover:bg-slate-800 active:scale-95 border border-slate-800 text-[11px] font-mono font-bold text-slate-300">50%</button>
-            <button onclick="setBpmPercentage(0.75)" class="py-2 sm:py-1.5 rounded-lg bg-studio-950 hover:bg-slate-800 active:scale-95 border border-slate-800 text-[11px] font-mono font-bold text-slate-300">75%</button>
-            <button onclick="setBpmPercentage(0.9)" class="py-2 sm:py-1.5 rounded-lg bg-studio-950 hover:bg-slate-800 active:scale-95 border border-slate-800 text-[11px] font-mono font-bold text-slate-300">90%</button>
-            <button onclick="setBpmPercentage(1.0)" class="py-2 sm:py-1.5 rounded-lg bg-blue-600/30 border border-blue-500/40 active:scale-95 text-[11px] font-mono font-bold text-blue-300">100%</button>
-            <button onclick="setBpmPercentage(1.1)" class="py-2 sm:py-1.5 rounded-lg bg-studio-950 hover:bg-slate-800 active:scale-95 border border-slate-800 text-[11px] font-mono font-bold text-amber-300">110%</button>
+            <button onclick="setBpmPercentage(0.5)" class="py-1 rounded-lg bg-studio-950 hover:bg-slate-800 border border-slate-800 text-[11px] font-mono font-bold text-slate-300">50%</button>
+            <button onclick="setBpmPercentage(0.75)" class="py-1 rounded-lg bg-studio-950 hover:bg-slate-800 border border-slate-800 text-[11px] font-mono font-bold text-slate-300">75%</button>
+            <button onclick="setBpmPercentage(0.9)" class="py-1 rounded-lg bg-studio-950 hover:bg-slate-800 border border-slate-800 text-[11px] font-mono font-bold text-slate-300">90%</button>
+            <button onclick="setBpmPercentage(1.0)" class="py-1 rounded-lg bg-blue-600/30 border border-blue-500/40 text-[11px] font-mono font-bold text-blue-300">100% Orig</button>
+            <button onclick="setBpmPercentage(1.1)" class="py-1 rounded-lg bg-studio-950 hover:bg-slate-800 border border-slate-800 text-[11px] font-mono font-bold text-amber-300">110%</button>
           </div>
         </div>
 
         <!-- Nível de Dificuldade dentro da Música (1, 2, 3) -->
         <div class="lg:col-span-4 glass-panel rounded-2xl p-3.5 flex flex-col justify-between">
-          <div class="flex flex-wrap items-center justify-between gap-1">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Nível da Partitura</span>
-            <span id="difficulty-desc-badge" class="text-[11px] text-amber-400 font-semibold truncate">Groove Padrão</span>
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Nível de Adaptação da Partitura</span>
+            <span id="difficulty-desc-badge" class="text-[11px] text-amber-400 font-semibold">Groove Padrão do Módulo</span>
           </div>
           <div class="grid grid-cols-3 gap-1.5 my-auto pt-2">
-            <button id="lvl-btn-1" onclick="setSongDifficulty(1)" class="p-2 rounded-xl bg-studio-950 border border-slate-800 text-left transition active:scale-95">
-              <div class="text-[11px] sm:text-xs font-extrabold text-emerald-400">Nív 1 • Base</div>
-              <div class="text-[10px] text-slate-400 leading-tight mt-0.5">Pulso simples</div>
+            <button id="lvl-btn-1" onclick="setSongDifficulty(1)" class="p-2 rounded-xl bg-studio-950 border border-slate-800 text-left transition">
+              <div class="text-xs font-extrabold text-emerald-400">Nível 1 • Base</div>
+              <div class="text-[10px] text-slate-400 leading-tight mt-0.5">Pulso super simplificado</div>
             </button>
-            <button id="lvl-btn-2" onclick="setSongDifficulty(2)" class="p-2 rounded-xl bg-blue-600/25 border border-blue-500 text-left transition active:scale-95">
-              <div class="text-[11px] sm:text-xs font-extrabold text-blue-300">Nív 2 • Groove</div>
-              <div class="text-[10px] text-slate-300 leading-tight mt-0.5">Levada padrão</div>
+            <button id="lvl-btn-2" onclick="setSongDifficulty(2)" class="p-2 rounded-xl bg-blue-600/25 border border-blue-500 text-left transition">
+              <div class="text-xs font-extrabold text-blue-300">Nível 2 • Groove</div>
+              <div class="text-[10px] text-slate-300 leading-tight mt-0.5">Levada padrão do módulo</div>
             </button>
-            <button id="lvl-btn-3" onclick="setSongDifficulty(3)" class="p-2 rounded-xl bg-studio-950 border border-slate-800 text-left transition active:scale-95">
-              <div class="text-[11px] sm:text-xs font-extrabold text-amber-400">Nív 3 • Pro</div>
-              <div class="text-[10px] text-slate-400 leading-tight mt-0.5">Com viradas</div>
+            <button id="lvl-btn-3" onclick="setSongDifficulty(3)" class="p-2 rounded-xl bg-studio-950 border border-slate-800 text-left transition">
+              <div class="text-xs font-extrabold text-amber-400">Nível 3 • Pro</div>
+              <div class="text-[10px] text-slate-400 leading-tight mt-0.5">Groove + Viradas completas</div>
             </button>
           </div>
         </div>
 
         <!-- Loop de Estudo (A-B) e Controles de Áudio (Metrônomo / Mute Guia / Count-in) -->
-        <div class="md:col-span-2 lg:col-span-4 glass-panel rounded-2xl p-3.5 flex flex-col justify-between gap-2">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 shrink-0">Loop (A-B) & Áudio</span>
-            <select id="section-loop-select" onchange="onSectionLoopChange(this.value)" class="w-full sm:w-auto sm:max-w-[240px] px-2.5 py-2 sm:py-1 rounded-lg bg-studio-950 border border-slate-700 text-sm sm:text-xs text-amber-300 font-semibold">
+        <div class="lg:col-span-4 glass-panel rounded-2xl p-3.5 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Loop de Seção (A-B) & Áudio</span>
+            <select id="section-loop-select" onchange="onSectionLoopChange(this.value)" class="px-2 py-1 rounded-lg bg-studio-950 border border-slate-700 text-xs text-amber-300 font-semibold">
               <option value="all">🔁 Música Completa (Sem Loop)</option>
             </select>
           </div>
 
-          <div class="grid grid-cols-3 gap-1.5">
-            <button id="toggle-metronome-btn" onclick="toggleMetronome()" class="py-2.5 sm:py-2 px-1.5 sm:px-2 rounded-xl bg-blue-600/25 border border-blue-500/60 text-blue-200 text-[10px] sm:text-[11px] font-bold transition flex items-center justify-center gap-1 active:scale-95">
-              <span>⏱️</span> <span>Metr: ON</span>
+          <div class="grid grid-cols-3 gap-1.5 pt-1">
+            <button id="toggle-metronome-btn" onclick="toggleMetronome()" class="py-2 px-2 rounded-xl bg-blue-600/25 border border-blue-500/60 text-blue-200 text-[11px] font-bold transition flex items-center justify-center gap-1">
+              <span>⏱️</span> Metrônomo: ON
             </button>
-            <button id="toggle-guide-btn" onclick="toggleDrumGuide()" class="py-2.5 sm:py-2 px-1.5 sm:px-2 rounded-xl bg-emerald-600/25 border border-emerald-500/60 text-emerald-200 text-[10px] sm:text-[11px] font-bold transition flex items-center justify-center gap-1 active:scale-95">
-              <span>🔊</span> <span>Guia: ON</span>
+            <button id="toggle-guide-btn" onclick="toggleDrumGuide()" class="py-2 px-2 rounded-xl bg-emerald-600/25 border border-emerald-500/60 text-emerald-200 text-[11px] font-bold transition flex items-center justify-center gap-1">
+              <span>🔊</span> Bateria Guia: ON
             </button>
-            <button id="toggle-countin-btn" onclick="toggleCountIn()" class="py-2.5 sm:py-2 px-1.5 sm:px-2 rounded-xl bg-amber-500/25 border border-amber-500/60 text-amber-200 text-[10px] sm:text-[11px] font-bold transition flex items-center justify-center gap-1 active:scale-95">
-              <span>1-4</span> <span>Count: ON</span>
+            <button id="toggle-countin-btn" onclick="toggleCountIn()" class="py-2 px-2 rounded-xl bg-amber-500/25 border border-amber-500/60 text-amber-200 text-[11px] font-bold transition flex items-center justify-center gap-1">
+              <span>1-2-3-4</span> Count-in: ON
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Barra de Estrutura Completa de Compassos (Swipe horizontal no celular) -->
-      <div class="glass-panel rounded-2xl p-3 sm:p-3.5">
+      <!-- Barra de Estrutura Completa de Compassos (Timeline Interativa da Música) -->
+      <div class="glass-panel rounded-2xl p-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center gap-2">
             <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400" id="current-section-label">SEÇÃO: INTRO</span>
-            <span class="text-[11px] sm:text-xs text-slate-400 font-mono" id="current-bar-counter">Compasso 1 de 64</span>
-            <span id="fill-alert-badge" class="hidden px-2 py-0.5 rounded bg-rose-500/20 border border-rose-500/50 text-rose-300 text-[10px] sm:text-[11px] font-extrabold animate-pulse">
-              🔥 VIRADA (FILL)!
+            <span class="text-xs text-slate-400 font-mono" id="current-bar-counter">Compasso 1 de 64</span>
+            <span id="fill-alert-badge" class="hidden px-2 py-0.5 rounded bg-rose-500/20 border border-rose-500/50 text-rose-300 text-[11px] font-extrabold animate-pulse">
+              🔥 COMPASSO DE VIRADA (FILL)!
             </span>
           </div>
-          <div class="text-[10px] sm:text-xs font-mono text-slate-400">
-            Toque numa seção para pular:
+          <div class="text-xs font-mono text-slate-400">
+            Clique em qualquer seção abaixo para pular diretamente:
           </div>
         </div>
         <!-- Mapa de Seções da Música -->
-        <div id="song-sections-timeline" class="flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0"></div>
-      </div>
-
-      <!-- Seletor de Foco Rápido para Celular (Permite ver Tudo ou focar em Pista / Bateria / Partitura) -->
-      <div class="grid grid-cols-4 gap-1 sm:hidden bg-studio-900 p-1 rounded-xl border border-slate-800 text-[11px] font-bold">
-        <button id="mobile-focus-all" onclick="setMobileStudioFocus('all')" class="py-2 rounded-lg bg-blue-600 text-white transition">Tudo</button>
-        <button id="mobile-focus-highway" onclick="setMobileStudioFocus('highway')" class="py-2 rounded-lg text-slate-400 transition">🛣️ Pista</button>
-        <button id="mobile-focus-kit" onclick="setMobileStudioFocus('kit')" class="py-2 rounded-lg text-slate-400 transition">🥁 Bateria</button>
-        <button id="mobile-focus-score" onclick="setMobileStudioFocus('score')" class="py-2 rounded-lg text-slate-400 transition">🎼 Notas</button>
+        <div id="song-sections-timeline" class="flex flex-wrap gap-1.5"></div>
       </div>
 
       <!-- PAINEL VISUAL DUPLO SINCRONIZADO: PISTA DRUM HERO + BATERIA VISTA DE CIMA -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
         
-        <!-- 1A. Pista Estilo Drum Hero / Highway (Canvas 60fps Responsivo High-DPI) -->
-        <div id="studio-panel-highway" class="lg:col-span-7 glass-panel rounded-2xl p-3 sm:p-4 flex flex-col">
-          <div class="flex items-center justify-between gap-2 mb-2">
+        <!-- 1A. Pista Estilo Drum Hero / Highway (Canvas 60fps) -->
+        <div class="lg:col-span-7 glass-panel rounded-2xl p-4 flex flex-col">
+          <div class="flex items-center justify-between mb-2">
             <div>
-              <h3 class="text-xs sm:text-sm font-extrabold text-white flex items-center gap-1.5">
-                <span>🛣️</span> Pista "Drum Highway"
+              <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
+                <span>🛣️</span> Pista Sincronizada "Drum Highway"
               </h3>
-              <p class="text-[10px] sm:text-[11px] text-slate-400">Notas descendo no tempo exato do compasso</p>
+              <p class="text-[11px] text-slate-400">As notas descem em direção à linha de impacto no tempo exato do compasso</p>
             </div>
-            <div id="countin-overlay-badge" class="hidden px-2.5 py-1 rounded-xl bg-amber-500 text-slate-950 font-black font-mono text-xs sm:text-sm shrink-0">
+            <div id="countin-overlay-badge" class="hidden px-3 py-1 rounded-xl bg-amber-500 text-slate-950 font-black font-mono text-sm">
               COUNT-IN: 1
             </div>
           </div>
 
-          <div id="highway-wrapper" class="relative flex-1 min-h-[250px] sm:min-h-[300px] lg:min-h-[310px] rounded-xl overflow-hidden bg-studio-950 border border-slate-800">
-            <canvas id="highway-canvas" class="w-full h-full block"></canvas>
+          <div class="relative flex-1 min-h-[310px] rounded-xl overflow-hidden bg-studio-950 border border-slate-800">
+            <canvas id="highway-canvas" width="760" height="320" class="w-full h-full block"></canvas>
           </div>
 
-          <!-- Legenda / Mini-Pads Táteis (3 cols mobile, 5 cols tablet, 9 cols desktop) -->
-          <div id="drum-legend-bar" class="mt-2.5 sm:mt-3 grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-1.5 text-[10px]"></div>
+          <!-- Legenda de Cores e Atalhos de Teclado -->
+          <div id="drum-legend-bar" class="mt-3 grid grid-cols-3 sm:grid-cols-9 gap-1.5 text-[10px]"></div>
         </div>
 
-        <!-- 1B. Bateria Interativa Vista de Cima (SVG Top-Down Kit Multi-Touch) -->
-        <div id="studio-panel-kit" class="lg:col-span-5 glass-panel rounded-2xl p-3 sm:p-4 flex flex-col justify-between">
-          <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
+        <!-- 1B. Bateria Interativa Vista de Cima (SVG Top-Down Kit) -->
+        <div class="lg:col-span-5 glass-panel rounded-2xl p-4 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-2">
             <div>
-              <h3 class="text-xs sm:text-sm font-extrabold text-white">🥁 Bateria Interativa (Toque Multi-Touch)</h3>
-              <p class="text-[10px] sm:text-[11px] text-slate-400">Acende no ritmo • Toque nos tambores ou use o teclado!</p>
+              <h3 class="text-sm font-extrabold text-white">🥁 Bateria Interativa (Vista Superior)</h3>
+              <p class="text-[11px] text-slate-400">Acende automaticamente na música • Clique ou use o teclado para tocar!</p>
             </div>
-            <span class="hidden sm:inline-block px-2 py-0.5 rounded bg-slate-800 text-[10px] font-mono text-slate-300">Espaço, C, X, Z, T, Y, U, K, R</span>
+            <span class="px-2 py-0.5 rounded bg-slate-800 text-[10px] font-mono text-slate-300">Teclas: Espaço, C, X, Z, T, Y, U, K, R</span>
           </div>
 
           <!-- SVG Top-Down Kit -->
-          <div class="relative flex-1 flex items-center justify-center bg-studio-950 rounded-xl border border-slate-800 p-1.5 sm:p-2 touch-none">
-            <svg viewBox="0 0 500 330" class="w-full max-h-[270px] sm:max-h-[320px] lg:max-h-[300px] select-none touch-none">
+          <div class="relative flex-1 flex items-center justify-center bg-studio-950 rounded-xl border border-slate-800 p-2">
+            <svg viewBox="0 0 500 330" class="w-full max-h-[300px] select-none">
               <defs>
                 <radialGradient id="gradCymbal" cx="50%" cy="50%" r="50%">
                   <stop offset="0%" stop-color="#fde047" stop-opacity="0.9"/>
@@ -461,7 +391,7 @@
               <rect x="25" y="15" width="450" height="300" rx="22" fill="#111827" stroke="#1f2937" stroke-width="2"/>
 
               <!-- BUMBO / KICK (Centro/Fundo) -->
-              <g id="svg-pad-B" onpointerdown="handlePadPointer(event, 'B')" class="drum-pad-glow" style="color:#ef4444; transform-origin: 250px 195px;">
+              <g id="svg-pad-B" onclick="triggerManualPiece('B')" class="drum-pad-glow" style="color:#ef4444; transform-origin: 250px 195px;">
                 <rect x="195" y="130" width="110" height="95" rx="14" fill="#7f1d1d" stroke="#ef4444" stroke-width="4"/>
                 <rect x="233" y="225" width="34" height="45" rx="6" fill="#374151" stroke="#ef4444" stroke-width="2"/>
                 <text x="250" y="175" text-anchor="middle" fill="#fecaca" font-size="15" font-weight="800">BUMBO (B)</text>
@@ -469,7 +399,7 @@
               </g>
 
               <!-- PRATO DE ATAQUE / CRASH (Esquerda Superior) -->
-              <g id="svg-pad-K" onpointerdown="handlePadPointer(event, 'K')" class="drum-pad-glow" style="color:#fbbf24; transform-origin: 120px 68px;">
+              <g id="svg-pad-K" onclick="triggerManualPiece('K')" class="drum-pad-glow" style="color:#fbbf24; transform-origin: 120px 68px;">
                 <circle cx="120" cy="68" r="46" fill="url(#gradCymbal)" stroke="#fef08a" stroke-width="3"/>
                 <circle cx="120" cy="68" r="10" fill="#713f12"/>
                 <text x="120" y="64" text-anchor="middle" fill="#090b10" font-size="12" font-weight="800">CRASH (K)</text>
@@ -477,7 +407,7 @@
               </g>
 
               <!-- PRATO DE CONDUÇÃO / RIDE (Direita Superior) -->
-              <g id="svg-pad-R" onpointerdown="handlePadPointer(event, 'R')" class="drum-pad-glow" style="color:#22d3ee; transform-origin: 385px 78px;">
+              <g id="svg-pad-R" onclick="triggerManualPiece('R')" class="drum-pad-glow" style="color:#22d3ee; transform-origin: 385px 78px;">
                 <circle cx="385" cy="78" r="52" fill="#0e7490" stroke="#22d3ee" stroke-width="3.5"/>
                 <circle cx="385" cy="78" r="12" fill="#164e63" stroke="#67e8f9" stroke-width="2"/>
                 <text x="385" y="74" text-anchor="middle" fill="#ecfeff" font-size="13" font-weight="800">RIDE (R)</text>
@@ -485,7 +415,7 @@
               </g>
 
               <!-- CHIMBAL FECHADO / HI-HAT (Esquerda Média) -->
-              <g id="svg-pad-X" onpointerdown="handlePadPointer(event, 'X')" class="drum-pad-glow" style="color:#eab308; transform-origin: 78px 175px;">
+              <g id="svg-pad-X" onclick="triggerManualPiece('X')" class="drum-pad-glow" style="color:#eab308; transform-origin: 78px 175px;">
                 <circle cx="78" cy="175" r="40" fill="#854d0e" stroke="#facc15" stroke-width="3.5"/>
                 <circle cx="78" cy="175" r="8" fill="#fef08a"/>
                 <text x="78" y="172" text-anchor="middle" fill="#fef9c3" font-size="11" font-weight="800">CHIMBAL (X)</text>
@@ -493,14 +423,14 @@
               </g>
 
               <!-- CHIMBAL ABERTO / OPEN HI-HAT (Esquerda Inferior) -->
-              <g id="svg-pad-O" onpointerdown="handlePadPointer(event, 'O')" class="drum-pad-glow" style="color:#f97316; transform-origin: 78px 265px;">
+              <g id="svg-pad-O" onclick="triggerManualPiece('O')" class="drum-pad-glow" style="color:#f97316; transform-origin: 78px 265px;">
                 <circle cx="78" cy="265" r="33" fill="#7c2d12" stroke="#f97316" stroke-width="3" stroke-dasharray="6 3"/>
                 <text x="78" y="262" text-anchor="middle" fill="#ffedd5" font-size="11" font-weight="800">ABERTO (O)</text>
                 <text x="78" y="275" text-anchor="middle" fill="#fdba74" font-size="8">[Tecla Z]</text>
               </g>
 
               <!-- CAIXA / SNARE (Esquerda-Centro Inferior) -->
-              <g id="svg-pad-C" onpointerdown="handlePadPointer(event, 'C')" class="drum-pad-glow" style="color:#3b82f6; transform-origin: 170px 235px;">
+              <g id="svg-pad-C" onclick="triggerManualPiece('C')" class="drum-pad-glow" style="color:#3b82f6; transform-origin: 170px 235px;">
                 <circle cx="170" cy="235" r="46" fill="url(#gradDrum)" stroke="#3b82f6" stroke-width="5"/>
                 <circle cx="170" cy="235" r="36" fill="none" stroke="#60a5fa" stroke-width="1" stroke-dasharray="4 4"/>
                 <text x="170" y="232" text-anchor="middle" fill="#dbeafe" font-size="14" font-weight="800">CAIXA (C)</text>
@@ -508,21 +438,21 @@
               </g>
 
               <!-- TOM 1 (Centro-Esquerda Superior) -->
-              <g id="svg-pad-T1" onpointerdown="handlePadPointer(event, 'T1')" class="drum-pad-glow" style="color:#10b981; transform-origin: 205px 98px;">
+              <g id="svg-pad-T1" onclick="triggerManualPiece('T1')" class="drum-pad-glow" style="color:#10b981; transform-origin: 205px 98px;">
                 <circle cx="205" cy="98" r="36" fill="url(#gradDrum)" stroke="#10b981" stroke-width="4"/>
                 <text x="205" y="96" text-anchor="middle" fill="#d1fae5" font-size="12" font-weight="800">TOM 1 (T1)</text>
                 <text x="205" y="110" text-anchor="middle" fill="#6ee7b7" font-size="9">[Tecla T]</text>
               </g>
 
               <!-- TOM 2 (Centro-Direita Superior) -->
-              <g id="svg-pad-T2" onpointerdown="handlePadPointer(event, 'T2')" class="drum-pad-glow" style="color:#8b5cf6; transform-origin: 295px 98px;">
+              <g id="svg-pad-T2" onclick="triggerManualPiece('T2')" class="drum-pad-glow" style="color:#8b5cf6; transform-origin: 295px 98px;">
                 <circle cx="295" cy="98" r="38" fill="url(#gradDrum)" stroke="#8b5cf6" stroke-width="4"/>
                 <text x="295" y="96" text-anchor="middle" fill="#ede9fe" font-size="12" font-weight="800">TOM 2 (T2)</text>
                 <text x="295" y="110" text-anchor="middle" fill="#c4b5fd" font-size="9">[Tecla Y]</text>
               </g>
 
               <!-- SURDO / FLOOR TOM (Direita Inferior) -->
-              <g id="svg-pad-S" onpointerdown="handlePadPointer(event, 'S')" class="drum-pad-glow" style="color:#ec4899; transform-origin: 350px 225px;">
+              <g id="svg-pad-S" onclick="triggerManualPiece('S')" class="drum-pad-glow" style="color:#ec4899; transform-origin: 350px 225px;">
                 <circle cx="350" cy="225" r="48" fill="url(#gradDrum)" stroke="#ec4899" stroke-width="4.5"/>
                 <text x="350" y="222" text-anchor="middle" fill="#fce7f3" font-size="13" font-weight="800">SURDO (S)</text>
                 <text x="350" y="238" text-anchor="middle" fill="#f9a8d4" font-size="9">Floor Tom [U]</text>
@@ -533,36 +463,36 @@
       </div>
 
       <!-- 2. PARTITURA RÍTMICA SIMPLIFICADA EM TEMPO REAL (COMPASSO ATUAL + PRÓXIMO COMPASSO) -->
-      <div id="studio-panel-score" class="glass-panel rounded-2xl p-3 sm:p-4">
+      <div class="glass-panel rounded-2xl p-4">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
-            <h3 class="text-xs sm:text-sm font-extrabold text-white flex items-center gap-1.5">
-              <span>🎼</span> Partitura Rítmica em Tempo Real
+            <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
+              <span>🎼</span> Partitura Rítmica Simplificada em Tempo Real
             </h3>
-            <p class="text-[10px] sm:text-[11px] text-slate-400">
-              Semicolcheias (<code class="text-amber-300">1 e + a 2 e + a 3 e + a 4 e + a</code>) • <span class="sm:hidden">deslize horizontalmente se necessário</span><span class="hidden sm:inline">com agulha luminosa sincronizada</span>
+            <p class="text-[11px] text-slate-400">
+              Subdivisão de semicolcheias (<code class="text-amber-300">1 e + a 2 e + a 3 e + a 4 e + a</code>) com agulha luminosa sincronizada
             </p>
           </div>
-          <div class="flex flex-wrap items-center gap-3 text-[11px] sm:text-xs">
-            <div>Atual: <strong id="notation-bar-num" class="text-blue-400 font-mono">#1</strong></div>
-            <div>Próximo: <strong id="notation-next-bar-num" class="text-slate-300 font-mono">#2</strong></div>
+          <div class="flex items-center gap-4 text-xs">
+            <div>Compasso Atual: <strong id="notation-bar-num" class="text-blue-400 font-mono">#1</strong></div>
+            <div>Próximo Compasso: <strong id="notation-next-bar-num" class="text-slate-300 font-mono">#2</strong></div>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 xl:grid-cols-12 gap-3 sm:gap-4 items-stretch">
-          <!-- Grade do Compasso Atual (16 subdivisões com scroll horizontal suave em telas estreitas) -->
-          <div class="xl:col-span-8 bg-studio-950 rounded-xl p-2.5 sm:p-3 border border-slate-800 overflow-x-auto">
-            <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-blue-400 mb-2 flex items-center justify-between gap-2 min-w-[540px]">
-              <span id="current-bar-title" class="truncate">COMPASSO ATUAL (1) — LEVADA PRINCIPAL</span>
-              <span class="font-mono text-amber-400 shrink-0" id="current-beat-indicator">Pulso: 1</span>
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch">
+          <!-- Grade do Compasso Atual (16 subdivisões) -->
+          <div class="xl:col-span-8 bg-studio-950 rounded-xl p-3 border border-slate-800 overflow-x-auto">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-blue-400 mb-2 flex items-center justify-between">
+              <span id="current-bar-title">COMPASSO ATUAL (1) — LEVADA PRINCIPAL</span>
+              <span class="font-mono text-amber-400" id="current-beat-indicator">Pulso: 1</span>
             </div>
-            <div id="live-notation-grid" class="min-w-[540px] space-y-1.5"></div>
+            <div id="live-notation-grid" class="min-w-[640px] space-y-1.5"></div>
           </div>
 
           <!-- Prévia do Próximo Compasso -->
-          <div class="xl:col-span-4 bg-studio-950 rounded-xl p-2.5 sm:p-3 border border-slate-800 flex flex-col justify-between">
+          <div class="xl:col-span-4 bg-studio-950 rounded-xl p-3 border border-slate-800 flex flex-col justify-between">
             <div>
-              <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2 flex items-center justify-between gap-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2 flex items-center justify-between">
                 <span>PRÓXIMO COMPASSO (PREVIEW)</span>
                 <span id="next-bar-type-badge" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px]">Groove</span>
               </div>
@@ -570,31 +500,17 @@
             </div>
 
             <div class="mt-3 pt-2.5 border-t border-slate-800 text-[11px] text-slate-400">
-              💡 <strong>Dica:</strong> Conte em voz alta (<code class="text-white">1 e 2 e 3 e 4 e</code>) e fique atento ao alerta de virada no fim das frases!
+              💡 <strong>Dica do Educador:</strong> Mantenha a contagem em voz alta (<code class="text-white">1 e 2 e 3 e 4 e</code>) e observe o alerta de virada no último compasso de cada frase!
             </div>
           </div>
-        </div>
-      </div>
-
-      <!-- Barra Fixa Inferior de Transporte no Celular (Fácil acesso ao Play/Pause durante o scroll) -->
-      <div id="mobile-sticky-transport" class="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-studio-900/95 backdrop-blur border-t border-slate-800 px-3 pt-2 pb-safe flex items-center justify-between gap-2 shadow-2xl">
-        <button id="mobile-btn-play-toggle" onclick="togglePlay()" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-500 active:scale-95 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5 shadow">
-          <span id="mobile-btn-play-icon">▶</span> <span id="mobile-btn-play-label">INICIAR</span>
-        </button>
-        <button onclick="stopPlayback(true)" class="py-2.5 px-3 rounded-xl bg-studio-950 border border-slate-700 text-xs font-bold text-slate-200 active:scale-95">
-          ⏹
-        </button>
-        <div class="px-2.5 py-1.5 rounded-xl bg-studio-950 border border-slate-800 text-right font-mono leading-tight shrink-0">
-          <div id="mobile-sticky-bar" class="text-[11px] font-bold text-amber-400">Comp. 1</div>
-          <div id="mobile-sticky-bpm" class="text-[10px] text-blue-400">81 BPM</div>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Notificação Toast (Acima da barra fixa no celular) -->
-  <div id="toast-container" class="fixed bottom-16 sm:bottom-4 right-3 sm:right-4 left-3 sm:left-auto z-50 space-y-2 pointer-events-none flex flex-col items-end"></div>
+  <!-- Notificação Toast -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 space-y-2 pointer-events-none"></div>
 
   <!-- ==================== JAVASCRIPT COMPLETO DA APLICAÇÃO ==================== -->
   <script>
@@ -1174,13 +1090,9 @@
 
     function updateHeaderProgressUI() {
       const totalStars = Object.values(userProgress.starsBySong || {}).reduce((a, b) => a + b, 0);
-      const completedCount = (userProgress.completedSongs || []).length;
       document.getElementById('header-student-stars').textContent = totalStars;
+      const completedCount = (userProgress.completedSongs || []).length;
       document.getElementById('header-student-completed').textContent = `${completedCount}/100 concluídas`;
-      const mobStars = document.getElementById('header-mobile-stars');
-      const mobComp = document.getElementById('header-mobile-completed');
-      if (mobStars) mobStars.textContent = totalStars;
-      if (mobComp) mobComp.textContent = `${completedCount}/100`;
       document.getElementById('student-practice-time').textContent = `${userProgress.practiceMinutes || 0} min`;
     }
 
@@ -1208,7 +1120,7 @@
       const container = document.getElementById('module-pills-container');
 
       let html = `
-        <button onclick="selectModule('all')" class="shrink-0 whitespace-nowrap px-3 py-2 sm:py-1.5 rounded-xl text-xs font-bold transition active:scale-95 ${
+        <button onclick="selectModule('all')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
           selectedModuleFilter === 'all'
             ? 'bg-blue-600 text-white shadow'
             : 'bg-studio-950 text-slate-300 border border-slate-800 hover:border-slate-600'
@@ -1220,7 +1132,7 @@
       MODULES_INFO.forEach(m => {
         const isSelected = selectedModuleFilter === m.id;
         html += `
-          <button onclick="selectModule(${m.id})" class="shrink-0 whitespace-nowrap px-3 py-2 sm:py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1 active:scale-95 ${
+          <button onclick="selectModule(${m.id})" class="px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1 ${
             isSelected
               ? 'bg-amber-500 text-slate-950 shadow'
               : 'bg-studio-950 text-slate-200 border border-slate-800 hover:border-blue-500/50'
@@ -1441,8 +1353,6 @@
       const pct = Math.round((currentBpm / activeSong.bpm) * 100);
       document.getElementById('bpm-current-display').textContent = currentBpm;
       document.getElementById('bpm-percent-display').textContent = `(${pct}%)`;
-      const mobBpm = document.getElementById('mobile-sticky-bpm');
-      if (mobBpm) mobBpm.textContent = `${currentBpm} BPM`;
     }
 
     function onSectionLoopChange(val) {
@@ -1474,40 +1384,37 @@
     function toggleMetronome() {
       metronomeEnabled = !metronomeEnabled;
       const btn = document.getElementById('toggle-metronome-btn');
-      btn.innerHTML = `<span>⏱️</span> <span>Metr: ${metronomeEnabled ? 'ON' : 'OFF'}</span>`;
+      btn.innerHTML = `<span>⏱️</span> Metrônomo: ${metronomeEnabled ? 'ON' : 'OFF'}`;
       btn.className = metronomeEnabled
-        ? 'py-2.5 sm:py-2 px-1.5 sm:px-2 rounded-xl bg-blue-600/25 border border-blue-500/60 text-blue-200 text-[10px] sm:text-[11px] font-bold transition flex items-center justify-center gap-1 active:scale-95'
-        : 'py-2.5 sm:py-2 px-1.5 sm:px-2 rounded-xl bg-studio-950 border border-slate-800 text-slate-400 text-[10px] sm:text-[11px] font-bold transition flex items-center justify-center gap-1 active:scale-95';
+        ? 'py-2 px-2 rounded-xl bg-blue-600/25 border border-blue-500/60 text-blue-200 text-[11px] font-bold transition flex items-center justify-center gap-1'
+        : 'py-2 px-2 rounded-xl bg-studio-950 border border-slate-800 text-slate-400 text-[11px] font-bold transition flex items-center justify-center gap-1';
     }
 
     function toggleDrumGuide() {
       drumGuideEnabled = !drumGuideEnabled;
       const btn = document.getElementById('toggle-guide-btn');
-      btn.innerHTML = `<span>${drumGuideEnabled ? '🔊' : '🔇'}</span> <span>Guia: ${drumGuideEnabled ? 'ON' : 'MUTE'}</span>`;
+      btn.innerHTML = `<span>${drumGuideEnabled ? '🔊' : '🔇'}</span> Bateria Guia: ${drumGuideEnabled ? 'ON' : 'MUTE'}`;
       btn.className = drumGuideEnabled
-        ? 'py-2.5 sm:py-2 px-1.5 sm:px-2 rounded-xl bg-emerald-600/25 border border-emerald-500/60 text-emerald-200 text-[10px] sm:text-[11px] font-bold transition flex items-center justify-center gap-1 active:scale-95'
-        : 'py-2.5 sm:py-2 px-1.5 sm:px-2 rounded-xl bg-rose-500/20 border border-rose-500/50 text-rose-200 text-[10px] sm:text-[11px] font-bold transition flex items-center justify-center gap-1 active:scale-95';
+        ? 'py-2 px-2 rounded-xl bg-emerald-600/25 border border-emerald-500/60 text-emerald-200 text-[11px] font-bold transition flex items-center justify-center gap-1'
+        : 'py-2 px-2 rounded-xl bg-rose-500/20 border border-rose-500/50 text-rose-200 text-[11px] font-bold transition flex items-center justify-center gap-1';
     }
 
     function toggleCountIn() {
       countInEnabled = !countInEnabled;
       const btn = document.getElementById('toggle-countin-btn');
-      btn.innerHTML = `<span>1-4</span> <span>Count: ${countInEnabled ? 'ON' : 'OFF'}</span>`;
+      btn.innerHTML = `<span>1-2-3-4</span> Count-in: ${countInEnabled ? 'ON' : 'OFF'}`;
       btn.className = countInEnabled
-        ? 'py-2.5 sm:py-2 px-1.5 sm:px-2 rounded-xl bg-amber-500/25 border border-amber-500/60 text-amber-200 text-[10px] sm:text-[11px] font-bold transition flex items-center justify-center gap-1 active:scale-95'
-        : 'py-2.5 sm:py-2 px-1.5 sm:px-2 rounded-xl bg-studio-950 border border-slate-800 text-slate-400 text-[10px] sm:text-[11px] font-bold transition flex items-center justify-center gap-1 active:scale-95';
+        ? 'py-2 px-2 rounded-xl bg-amber-500/25 border border-amber-500/60 text-amber-200 text-[11px] font-bold transition flex items-center justify-center gap-1'
+        : 'py-2 px-2 rounded-xl bg-studio-950 border border-slate-800 text-slate-400 text-[11px] font-bold transition flex items-center justify-center gap-1';
     }
 
     function renderSectionsTimeline() {
       const barObj = activeExpandedScore[currentBarIndex] || activeExpandedScore[0];
       if (!barObj) return;
 
-      document.getElementById('current-section-label').textContent = `SEÇÃO: ${barObj.sectionName.toUpperCase()}`;
+      document.getElementById('current-section-label').textContent = `SEÇÃO ATUAL: ${barObj.sectionName.toUpperCase()}`;
       document.getElementById('current-bar-counter').textContent =
-        `Compasso ${barObj.barNumber} de ${activeSong.totalBars} (${barObj.barInSection}/${barObj.totalBarsInSection})`;
-
-      const mobBar = document.getElementById('mobile-sticky-bar');
-      if (mobBar) mobBar.textContent = `Comp. ${barObj.barNumber}/${activeSong.totalBars}`;
+        `Compasso ${barObj.barNumber} de ${activeSong.totalBars} (${barObj.barInSection}/${barObj.totalBarsInSection} na seção)`;
 
       const fillBadge = document.getElementById('fill-alert-badge');
       fillBadge.classList.toggle('hidden', !barObj.isFillBar);
@@ -1522,7 +1429,7 @@
         const isLooped = loopSectionIndex === idx;
 
         return `
-          <button onclick="jumpToSection(${idx})" class="shrink-0 whitespace-nowrap px-3 py-2 sm:py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 active:scale-95 ${
+          <button onclick="jumpToSection(${idx})" class="px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
             isCurrent
               ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/30 ring-2 ring-amber-400'
               : isLooped
@@ -1549,8 +1456,8 @@
 
       const grid = document.getElementById('live-notation-grid');
 
-      let headerRow = `<div class="notation-grid-row text-center font-mono text-[11px]">
-        <div class="text-left font-bold text-slate-400 pr-1">PEÇA</div>`;
+      let headerRow = `<div class="grid grid-cols-17 gap-1 items-center text-center font-mono text-[11px]">
+        <div class="text-left font-bold text-slate-400 pr-2">PEÇA</div>`;
       for (let s = 0; s < 16; s++) {
         const isBeat = (s % 4 === 0);
         const isCurrentStep = isPlaying && !isCountInPhase && s === currentStepIndex;
@@ -1581,7 +1488,7 @@
           const hasNote = barObj.steps[s].includes(code);
           const isCurrentStep = isPlaying && !isCountInPhase && s === currentStepIndex;
           cells += `
-            <div class="step-cell h-7 rounded flex items-center justify-center font-mono text-[10px] sm:text-[11px] font-extrabold border ${
+            <div class="step-cell h-7 rounded flex items-center justify-center font-mono text-[11px] font-extrabold border ${
               isCurrentStep ? 'active-playhead border-blue-400' : 'border-slate-800/80 bg-studio-900/70'
             }">
               ${hasNote
@@ -1592,10 +1499,10 @@
           `;
         }
         return `
-          <div class="notation-grid-row">
-            <div class="text-[10px] sm:text-[11px] font-bold truncate pr-1 flex items-center gap-1" style="color:${piece.color}">
+          <div class="grid grid-cols-17 gap-1 items-center">
+            <div class="text-[11px] font-bold truncate pr-1 flex items-center gap-1" style="color:${piece.color}">
               <span class="w-2 h-2 rounded-full shrink-0" style="background:${piece.color}"></span>
-              <span class="truncate">${piece.short} (${code})</span>
+              <span>${piece.short} (${code})</span>
             </div>
             ${cells}
           </div>
@@ -1634,11 +1541,11 @@
     function renderLegendBar() {
       const container = document.getElementById('drum-legend-bar');
       container.innerHTML = DRUM_PIECES.map(p => `
-        <button onpointerdown="handlePadPointer(event, '${p.code}')" class="p-2 sm:p-1.5 rounded-lg bg-studio-950 hover:bg-slate-800 active:scale-95 border border-slate-800 flex items-center gap-1.5 transition touch-none">
-          <span class="w-4 h-4 sm:w-3.5 sm:h-3.5 rounded flex items-center justify-center font-mono font-black text-[9px] text-slate-950 shrink-0" style="background:${p.color}">${p.code}</span>
+        <button onclick="triggerManualPiece('${p.code}')" class="p-1.5 rounded-lg bg-studio-950 hover:bg-slate-800 border border-slate-800 flex items-center gap-1.5 transition">
+          <span class="w-3.5 h-3.5 rounded flex items-center justify-center font-mono font-black text-[9px] text-slate-950 shrink-0" style="background:${p.color}">${p.code}</span>
           <div class="text-left truncate">
             <div class="font-bold text-white leading-none truncate">${p.short}</div>
-            <div class="hidden sm:block text-[9px] text-slate-400 font-mono">[${p.keyHint}]</div>
+            <div class="text-[9px] text-slate-400 font-mono">[${p.keyHint}]</div>
           </div>
         </button>
       `).join('');
@@ -1647,15 +1554,6 @@
     /********************************************************************
      * 8. CONTROLE DE PLAYBACK E AGENDAMENTO DE STEPS + COUNT-IN
      ********************************************************************/
-    function syncPlayButtonsUI(icon, label, mobileLabel) {
-      document.getElementById('btn-play-icon').textContent = icon;
-      document.getElementById('btn-play-label').textContent = label;
-      const mobIcon = document.getElementById('mobile-btn-play-icon');
-      const mobLabel = document.getElementById('mobile-btn-play-label');
-      if (mobIcon) mobIcon.textContent = icon;
-      if (mobLabel) mobLabel.textContent = mobileLabel;
-    }
-
     function togglePlay() {
       if (isPlaying) {
         pausePlayback();
@@ -1675,7 +1573,8 @@
     function startPlayback() {
       audioEngine.init();
       isPlaying = true;
-      syncPlayButtonsUI('⏸', 'PAUSAR TREINO', 'PAUSAR');
+      document.getElementById('btn-play-icon').textContent = '⏸';
+      document.getElementById('btn-play-label').textContent = 'PAUSAR TREINO';
 
       stepDurationMs = (60 / currentBpm / 4) * 1000;
       lastStepTimestamp = performance.now();
@@ -1698,7 +1597,8 @@
         stepTimerId = null;
       }
       document.getElementById('countin-overlay-badge').classList.add('hidden');
-      syncPlayButtonsUI('▶', 'CONTINUAR', 'CONTINUAR');
+      document.getElementById('btn-play-icon').textContent = '▶';
+      document.getElementById('btn-play-label').textContent = 'CONTINUAR';
     }
 
     function stopPlayback(resetToStart = true) {
@@ -1712,7 +1612,8 @@
         }
         currentStepIndex = 0;
       }
-      syncPlayButtonsUI('▶', 'INICIAR c/ COUNT-IN', 'INICIAR');
+      document.getElementById('btn-play-icon').textContent = '▶';
+      document.getElementById('btn-play-label').textContent = 'INICIAR c/ COUNT-IN';
       renderSectionsTimeline();
       renderLiveNotationGrid();
     }
@@ -1794,11 +1695,6 @@
       }, 115);
     }
 
-    function handlePadPointer(event, code) {
-      if (event && event.preventDefault) event.preventDefault();
-      triggerManualPiece(code);
-    }
-
     function triggerManualPiece(code) {
       audioEngine.playPiece(code);
       flashDrumPadSVG(code);
@@ -1836,48 +1732,15 @@
     }
 
     /********************************************************************
-     * 9. RENDERIZADOR CANVAS 60FPS HIGH-DPI RESPONSIVO (CELULAR / TABLET / PC)
+     * 9. RENDERIZADOR CANVAS 60FPS DA PISTA "DRUM HERO / HIGHWAY"
      ********************************************************************/
-    function drawRoundedRectPath(ctx, x, y, w, h, r) {
-      const radius = Math.min(r, w / 2, h / 2);
-      ctx.beginPath();
-      ctx.moveTo(x + radius, y);
-      ctx.arcTo(x + w, y, x + w, y + h, radius);
-      ctx.arcTo(x + w, y + h, x, y + h, radius);
-      ctx.arcTo(x, y + h, x, y, radius);
-      ctx.arcTo(x, y, x + w, y, radius);
-      ctx.closePath();
-    }
-
     function startHighwayRenderLoop() {
       const canvas = document.getElementById('highway-canvas');
-      const wrapper = document.getElementById('highway-wrapper');
       const ctx = canvas.getContext('2d');
-      let logicalW = 760;
-      let logicalH = 310;
-
-      function resizeCanvas() {
-        if (!wrapper) return;
-        const rect = wrapper.getBoundingClientRect();
-        if (rect.width < 10 || rect.height < 10) return;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        logicalW = Math.round(rect.width);
-        logicalH = Math.round(rect.height);
-        canvas.width = Math.round(logicalW * dpr);
-        canvas.height = Math.round(logicalH * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-
-      resizeCanvas();
-      if (typeof ResizeObserver !== 'undefined') {
-        new ResizeObserver(resizeCanvas).observe(wrapper);
-      }
-      window.addEventListener('resize', resizeCanvas);
 
       function renderFrame(now) {
-        const W = logicalW;
-        const H = logicalH;
-        const isCompact = W < 440;
+        const W = canvas.width;
+        const H = canvas.height;
         ctx.clearRect(0, 0, W, H);
 
         const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
@@ -1888,7 +1751,7 @@
 
         const numLanes = DRUM_PIECES.length;
         const laneW = W / numLanes;
-        const hitLineY = H - (isCompact ? 38 : 46);
+        const hitLineY = H - 46;
 
         DRUM_PIECES.forEach((piece, idx) => {
           const x = idx * laneW;
@@ -1899,25 +1762,22 @@
           ctx.lineTo(x, H);
           ctx.stroke();
 
-          const padMargin = isCompact ? 2.5 : 6;
-          const recW = Math.max(14, laneW - padMargin * 2);
-          ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
           ctx.strokeStyle = piece.color;
-          ctx.lineWidth = isCompact ? 1.5 : 2;
-          drawRoundedRectPath(ctx, x + padMargin, hitLineY - 11, recW, 22, 5);
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(x + 6, hitLineY - 12, laneW - 12, 24, 6);
           ctx.fill();
           ctx.stroke();
 
           ctx.fillStyle = piece.color;
-          ctx.font = `800 ${isCompact ? 9 : 11}px JetBrains Mono, monospace`;
+          ctx.font = '800 11px JetBrains Mono, monospace';
           ctx.textAlign = 'center';
-          ctx.fillText(piece.code, x + laneW / 2, hitLineY + 3.5);
+          ctx.fillText(piece.code, x + laneW / 2, hitLineY + 4);
 
-          if (!isCompact) {
-            ctx.fillStyle = '#94a3b8';
-            ctx.font = '600 9px Inter, sans-serif';
-            ctx.fillText(piece.short, x + laneW / 2, H - 8);
-          }
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '600 9px Inter, sans-serif';
+          ctx.fillText(piece.short, x + laneW / 2, H - 8);
         });
 
         ctx.strokeStyle = 'rgba(59, 130, 246, 0.55)';
@@ -1933,8 +1793,8 @@
             fracStep = Math.min(0.99, (now - lastStepTimestamp) / stepDurationMs);
           }
 
-          const pixelsPerStep = isCompact ? 18 : 22;
-          const visibleStepsAhead = Math.ceil((hitLineY + 20) / pixelsPerStep);
+          const pixelsPerStep = 22;
+          const visibleStepsAhead = 14;
 
           for (let offset = 0; offset <= visibleStepsAhead; offset++) {
             const totalStep = currentStepIndex + offset;
@@ -1963,9 +1823,9 @@
 
               if (stepInBar === 0) {
                 ctx.fillStyle = '#fbbf24';
-                ctx.font = `700 ${isCompact ? 9 : 10}px JetBrains Mono, monospace`;
+                ctx.font = '700 10px JetBrains Mono, monospace';
                 ctx.textAlign = 'left';
-                ctx.fillText(`Comp. #${barData.barNumber} (${barData.sectionName})`, 6, y - 4);
+                ctx.fillText(`Comp. #${barData.barNumber} (${barData.sectionName})`, 8, y - 4);
               }
             }
 
@@ -1974,20 +1834,21 @@
               const piece = PIECE_MAP[code];
               if (!piece) return;
               const xCenter = piece.lane * laneW + laneW / 2;
-              const noteW = Math.max(16, laneW - (isCompact ? 6 : 18));
-              const noteH = isCompact ? 14 : 16;
+              const noteW = laneW - 18;
+              const noteH = 16;
 
               ctx.save();
               ctx.fillStyle = piece.color;
               ctx.shadowColor = piece.color;
-              ctx.shadowBlur = offset === 0 ? 12 : 5;
-              drawRoundedRectPath(ctx, xCenter - noteW / 2, y - noteH / 2, noteW, noteH, 4);
+              ctx.shadowBlur = offset === 0 ? 14 : 6;
+              ctx.beginPath();
+              ctx.roundRect(xCenter - noteW / 2, y - noteH / 2, noteW, noteH, 5);
               ctx.fill();
 
               ctx.fillStyle = '#090b10';
-              ctx.font = `800 ${isCompact ? 8.5 : 10}px JetBrains Mono, monospace`;
+              ctx.font = '800 10px JetBrains Mono, monospace';
               ctx.textAlign = 'center';
-              ctx.fillText(code, xCenter, y + (isCompact ? 3 : 3.5));
+              ctx.fillText(code, xCenter, y + 3.5);
               ctx.restore();
             });
           }
@@ -2000,48 +1861,8 @@
     }
 
     /********************************************************************
-     * 10. NAVEGAÇÃO ENTRE TELAS, FOCO MOBILE E UTILITÁRIOS
+     * 10. NAVEGAÇÃO ENTRE TELAS E UTILITÁRIOS
      ********************************************************************/
-    let mobileStudioFocus = 'all';
-
-    function setMobileStudioFocus(mode) {
-      mobileStudioFocus = mode;
-      const panels = {
-        highway: document.getElementById('studio-panel-highway'),
-        kit: document.getElementById('studio-panel-kit'),
-        score: document.getElementById('studio-panel-score')
-      };
-
-      const isMobile = window.innerWidth < 640;
-      Object.entries(panels).forEach(([key, el]) => {
-        if (!el) return;
-        if (!isMobile || mode === 'all' || mode === key) {
-          el.classList.remove('hidden');
-        } else {
-          el.classList.add('hidden');
-        }
-      });
-
-      ['all', 'highway', 'kit', 'score'].forEach(m => {
-        const btn = document.getElementById(`mobile-focus-${m}`);
-        if (!btn) return;
-        btn.className = m === mode
-          ? 'py-2 rounded-lg bg-blue-600 text-white transition'
-          : 'py-2 rounded-lg text-slate-400 transition';
-      });
-    }
-
-    window.addEventListener('resize', () => {
-      if (window.innerWidth >= 640) {
-        ['studio-panel-highway', 'studio-panel-kit', 'studio-panel-score'].forEach(id => {
-          const el = document.getElementById(id);
-          if (el) el.classList.remove('hidden');
-        });
-      } else {
-        setMobileStudioFocus(mobileStudioFocus);
-      }
-    });
-
     function switchMainView(view) {
       if (view !== 'practice' && isPlaying) {
         pausePlayback();
@@ -2050,19 +1871,13 @@
         document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
       });
 
-      const activeDesktop = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white transition';
-      const idleDesktop = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
-      document.getElementById('nav-btn-catalog').className = view === 'catalog' ? activeDesktop : idleDesktop;
-      document.getElementById('nav-btn-practice').className = view === 'practice' ? activeDesktop : idleDesktop;
+      document.getElementById('nav-btn-catalog').className = view === 'catalog'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
 
-      const activeMob = 'py-2 rounded-lg text-xs font-bold bg-blue-600 text-white transition';
-      const idleMob = 'py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
-      const mobCat = document.getElementById('nav-btn-catalog-mobile');
-      const mobPrac = document.getElementById('nav-btn-practice-mobile');
-      if (mobCat) mobCat.className = view === 'catalog' ? activeMob : idleMob;
-      if (mobPrac) mobPrac.className = view === 'practice' ? activeMob : idleMob;
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById('nav-btn-practice').className = view === 'practice'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
     }
 
     function showToast(msg, type = 'info') {
@@ -2100,5 +1915,164 @@
       startHighwayRenderLoop();
     });
   </script>
+<script id="portal-i18n-bridge">
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  let lang = params.get('lang');
+  if (!lang) {
+    try { lang = localStorage.getItem('bateria_zero_lang'); } catch (_) {}
+  }
+  if (lang !== 'en') lang = 'pt';
+
+  const dict = [
+    ['Mestre dos Rudimentos', 'Master of Rudiments'],
+    ['Treinador de Viradas na Bateria', 'Drum Fill Trainer'],
+    ['Plataforma Interativa de Bateria Rock (Acesso Livre)', 'Interactive Rock Drum Platform (Free Access)'],
+    ['Acesso Livre', 'Free Access'],
+    ['Currículo (100 Rudimentos)', 'Curriculum (100 Rudiments)'],
+    ['Marcar este exercício como dominado', 'Mark this exercise as mastered'],
+    ['Alternância Básica em Semínimas', 'Basic Quarter-Note Alternation'],
+    ['Viradas do Módulo', 'Module Fills'],
+    ['Marcar Virada como Dominada', 'Mark Fill as Mastered'],
+    ['Dominada', 'Mastered'],
+    ['Progresso:', 'Progress:'],
+    ['viradas', 'fills'],
+    ['Só a Virada', 'Fill Only'],
+    ['Contexto Musical', 'Musical Context'],
+    ['3 Groove + Virada + Crash', '3 Groove + Fill + Crash'],
+    ['Distribuição do Catálogo (100 Músicas)', 'Catalog Overview (100 Songs)'],
+    ['100 Músicas', '100 Songs'],
+    ['Modo Simplificado', 'Simplified Mode'],
+    ['Modo Original', 'Original Mode'],
+    ['Compasso Anterior', 'Previous Measure'],
+    ['Próximo Compasso', 'Next Measure'],
+    ['Voltar ao Compasso 1', 'Back to Measure 1'],
+    ['Compasso', 'Measure'],
+    ['Gravar vídeo (.webm)', 'Record video (.webm)'],
+    ['Gravar Vídeo', 'Record Video'],
+    ['Aumenta +2 BPM a cada 4 compassos concluídos', 'Increases +2 BPM every 4 completed measures'],
+    ['Zerar estrelas e músicas concluídas', 'Reset stars and completed songs'],
+    ['Zerar progresso salvo neste navegador', 'Reset progress saved in this browser'],
+    ['Salvar seu progresso em arquivo JSON', 'Save your progress to JSON file'],
+    ['Metrônomo', 'Metronome'],
+    ['Velocidade', 'Speed'],
+    ['Módulo', 'Module'],
+    ['Nível', 'Level'],
+    ['Repetir', 'Repeat'],
+    ['Parar', 'Stop'],
+    ['Pausar', 'Pause'],
+    ['Tocar', 'Play'],
+    ['Catálogo', 'Catalog'],
+    ['Praticar', 'Practice'],
+    ['Exercício', 'Exercise'],
+    ['Exercícios', 'Exercises'],
+    ['Rudimento', 'Rudiment'],
+    ['Rudimentos', 'Rudiments'],
+    ['Virada', 'Fill'],
+    ['Viradas', 'Fills'],
+    ['Música', 'Song'],
+    ['Músicas', 'Songs'],
+    ['Curta', 'Short'],
+    ['Média', 'Medium'],
+    ['Longa', 'Long'],
+    ['Fácil', 'Easy'],
+    ['Difícil', 'Hard'],
+    ['Bumbo', 'Kick'],
+    ['Caixa', 'Snare'],
+    ['Chimbal', 'Hi-Hat'],
+    ['Prato de Ataque', 'Crash'],
+    ['Prato de Condução', 'Ride'],
+    ['Surdo', 'Floor Tom'],
+    ['Direita', 'Right'],
+    ['Esquerda', 'Left'],
+    ['Semínimas', 'Quarter Notes'],
+    ['Colcheias', 'Eighth Notes'],
+    ['Semicolcheias', 'Sixteenth Notes'],
+    ['Tercinas', 'Triplets'],
+    ['Acentos', 'Accents'],
+    ['Buscar', 'Search'],
+    ['Filtrar', 'Filter'],
+    ['Limpar', 'Clear'],
+    ['Exportar', 'Export'],
+    ['Importar', 'Import'],
+    ['Configurações', 'Settings'],
+    ['Volume', 'Volume'],
+    ['Guia', 'Guide'],
+    ['Silenciar', 'Mute']
+  ];
+
+  const origText = new WeakMap();
+
+  function translateText(str) {
+    let out = str;
+    for (const [pt, en] of dict) {
+      if (out.includes(pt)) {
+        out = out.split(pt).join(en);
+      }
+    }
+    return out;
+  }
+
+  function applyToNode(root) {
+    if (lang !== 'en') return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    let node;
+    while ((node = walker.nextNode())) {
+      const parent = node.parentElement;
+      if (!parent || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE' || parent.id === 'portal-lang-pill') continue;
+      if (!origText.has(node)) origText.set(node, node.nodeValue);
+      const translated = translateText(origText.get(node));
+      if (node.nodeValue !== translated) node.nodeValue = translated;
+    }
+    if (root.querySelectorAll) {
+      root.querySelectorAll('[placeholder],[title]').forEach((el) => {
+        if (el.placeholder) el.placeholder = translateText(el.placeholder);
+        if (el.title) el.title = translateText(el.title);
+      });
+    }
+  }
+
+  function createPill() {
+    const box = document.createElement('div');
+    box.id = 'portal-lang-pill';
+    box.style.cssText = 'position:fixed;bottom:14px;right:14px;z-index:9999;display:flex;gap:4px;background:#0f172a;border:1px solid rgba(148,163,184,0.35);padding:4px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,0.4);font-family:sans-serif;';
+    const mkBtn = (code, label) => {
+      const b = document.createElement('button');
+      b.textContent = label;
+      b.style.cssText = `border:none;border-radius:7px;padding:5px 9px;font-size:12px;font-weight:700;cursor:pointer;background:${lang === code ? '#f59e0b' : 'transparent'};color:${lang === code ? '#0b0f19' : '#cbd5e1'};`;
+      b.onclick = () => {
+        try { localStorage.setItem('bateria_zero_lang', code); } catch (_) {}
+        const u = new URL(window.location.href);
+        u.searchParams.set('lang', code);
+        window.location.href = u.toString();
+      };
+      return b;
+    };
+    box.appendChild(mkBtn('pt', '🇧🇷 PT'));
+    box.appendChild(mkBtn('en', '🇺🇸 EN'));
+    document.body.appendChild(box);
+  }
+
+  function initBridge() {
+    createPill();
+    if (lang === 'en') {
+      document.documentElement.lang = 'en';
+      applyToNode(document.body);
+      const obs = new MutationObserver((muts) => {
+        muts.forEach((m) => m.addedNodes.forEach((n) => {
+          if (n.nodeType === 1) applyToNode(n);
+        }));
+      });
+      obs.observe(document.body, { childList: true, subtree: true });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initBridge);
+  } else {
+    initBridge();
+  }
+})();
+</script>
 </body>
 </html>
